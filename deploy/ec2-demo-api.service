@@ -1,0 +1,17 @@
+# Keeps the app running: starts it on boot and restarts it if it crashes.
+[Unit]
+Description=EC2 demo API
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ec2-demo-api
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
