@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Spice Garden", "cuisine": "Indian", "city": "Delhi", "rating": 4.5 },
+  { "id": 2, "name": "Pasta Corner", "cuisine": "Italian", "city": "Mumbai", "rating": 4.2 },
+  { "id": 3, "name": "Dragon Bowl", "cuisine": "Chinese", "city": "Bengaluru", "rating": 4.0 },
+  { "id": 4, "name": "Dosa House", "cuisine": "South Indian", "city": "Chennai", "rating": 4.7 },
+  { "id": 5, "name": "Taco Street", "cuisine": "Mexican", "city": "Pune", "rating": 3.9 }
+]

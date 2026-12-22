@@ -1,5 +1,6 @@
 const os = require('node:os');
 const express = require('express');
+const restaurants = require('./restaurants.json');
 
 // Returns an error message, or null if the body is valid.
 function validate(body, { titleRequired }) {
@@ -29,7 +30,7 @@ function createApp(store) {
   });
 
   app.get('/', (req, res) => {
-    res.json({ message: 'Hello from my demo API!', host: os.hostname(), endpoints: ['/health', '/api/todos'] });
+    res.json({ message: 'Hello from my demo API!', host: os.hostname(), endpoints: ['/health', '/api/todos', '/api/restaurants'] });
   });
 
   app.get('/health', (req, res) => {
@@ -65,6 +66,8 @@ function createApp(store) {
     if (!store.remove(req.params.id)) return res.status(404).json({ error: 'Todo not found' });
     res.status(204).end();
   });
+
+  app.get('/api/restaurants', (req, res) => res.json(restaurants));
 
   app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 

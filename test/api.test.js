@@ -51,6 +51,14 @@ test('create, read, update, persist and delete a todo', async () => {
   assert.equal((await fetch(`${base}/api/todos/${id}`)).status, 404);
 });
 
+test('lists restaurants', async () => {
+  const res = await fetch(`${base}/api/restaurants`);
+  assert.equal(res.status, 200);
+  const list = await res.json();
+  assert.ok(list.length > 0);
+  for (const key of ['id', 'name', 'cuisine', 'city', 'rating']) assert.ok(key in list[0]);
+});
+
 test('rejects bad input', async () => {
   assert.equal((await send('POST', '/api/todos', {})).status, 400);
   assert.equal((await send('POST', '/api/todos', { title: 5 })).status, 400);

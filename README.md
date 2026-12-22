@@ -13,6 +13,7 @@ Todos are saved to `data/todos.json`, so no database is needed.
 | POST | `/api/todos` | `{"title": "Learn EC2"}` |
 | PATCH | `/api/todos/:id` | `{"title": "...", "done": true}` (either or both) |
 | DELETE | `/api/todos/:id` | |
+| GET | `/api/restaurants` (sample data from `src/restaurants.json`) | |
 
 ## Run locally
 
